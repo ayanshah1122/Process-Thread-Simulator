@@ -1,4 +1,4 @@
-# Process and Thread Management Simulator (v2.5)
+# Process and Thread Management Simulator 
 
 Operating Systems course project demonstrating real process management, thread management, and combined process-and-thread execution on **Ubuntu (WSL)** and **Windows**.
 
