@@ -1,0 +1,43 @@
+{
+  "id": "university-management",
+  "order": 1,
+  "mode": "process",
+  "category": "Process",
+  "title": "University Management System",
+  "description": "A university runs its core administrative services as independent operating-system processes. A controller process starts three child processes, one each for students, examinations and fees. Each child has its own PID and address space, and its PPID points back to the controller.",
+  "learning_points": [
+    "A parent process creates children (os.fork on Linux)",
+    "Every child has its own PID, and its PPID is the parent's PID",
+    "Terminating a parent can leave orphaned children"
+  ],
+  "processes": [
+    {
+      "key": "root",
+      "name": "University Controller",
+      "parent": null,
+      "role": "Parent process that starts and supervises the services",
+      "threads": []
+    },
+    {
+      "key": "student",
+      "name": "Student Management Process",
+      "parent": "root",
+      "role": "Enrolment, records and student services",
+      "threads": []
+    },
+    {
+      "key": "exam",
+      "name": "Examination Management Process",
+      "parent": "root",
+      "role": "Exam schedules, marking and results",
+      "threads": []
+    },
+    {
+      "key": "fee",
+      "name": "Fee Management Process",
+      "parent": "root",
+      "role": "Fee collection, vouchers and receipts",
+      "threads": []
+    }
+  ]
+}

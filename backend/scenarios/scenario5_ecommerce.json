@@ -1,0 +1,70 @@
+{
+  "id": "ecommerce-order-processing",
+  "order": 5,
+  "mode": "combined",
+  "category": "Combined",
+  "title": "E-Commerce Order Processing System",
+  "description": "An online shop is organised as three processes: products, orders and payments. Each process runs two threads that cooperate on one job, such as searching and validating products, or creating and verifying orders.",
+  "learning_points": [
+    "Process-per-service with thread-per-task inside",
+    "Add a thread to a service to see its thread count and TIDs change",
+    "Add a process to model a new service"
+  ],
+  "processes": [
+    {
+      "key": "root",
+      "name": "E-Commerce Controller",
+      "parent": null,
+      "role": "Parent process that starts the shop services",
+      "threads": []
+    },
+    {
+      "key": "product",
+      "name": "Product Management Process",
+      "parent": "root",
+      "role": "Product catalogue and validation",
+      "threads": [
+        {
+          "name": "Product Search Thread",
+          "task": "io_wait"
+        },
+        {
+          "name": "Product Validation Thread",
+          "task": "hashing"
+        }
+      ]
+    },
+    {
+      "key": "order",
+      "name": "Order Management Process",
+      "parent": "root",
+      "role": "Order creation and verification",
+      "threads": [
+        {
+          "name": "Order Creation Thread",
+          "task": "queue"
+        },
+        {
+          "name": "Order Verification Thread",
+          "task": "hashing"
+        }
+      ]
+    },
+    {
+      "key": "payment",
+      "name": "Payment Management Process",
+      "parent": "root",
+      "role": "Payments and transaction checks",
+      "threads": [
+        {
+          "name": "Payment Processing Thread",
+          "task": "compute"
+        },
+        {
+          "name": "Transaction Verification Thread",
+          "task": "timer"
+        }
+      ]
+    }
+  ]
+}

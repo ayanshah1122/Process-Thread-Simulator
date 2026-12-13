@@ -1,0 +1,39 @@
+{
+  "id": "online-examination",
+  "order": 3,
+  "mode": "thread",
+  "category": "Thread",
+  "title": "Online Examination System",
+  "description": "One Examination Process contains four threads that share the same memory and run at the same time: one loads questions, one processes answers, one keeps the timer, and one calculates the result. Threads have their own thread IDs but belong to a single PID.",
+  "learning_points": [
+    "Many threads, one process: they share the process's memory",
+    "Each thread has its own OS thread ID (TID)",
+    "Threads run concurrently; add more threads to see the thread count grow"
+  ],
+  "processes": [
+    {
+      "key": "exam",
+      "name": "Examination Process",
+      "parent": null,
+      "role": "Main process of the online examination",
+      "threads": [
+        {
+          "name": "Question Loading Thread",
+          "task": "io_wait"
+        },
+        {
+          "name": "Answer Processing Thread",
+          "task": "queue"
+        },
+        {
+          "name": "Timer Thread",
+          "task": "timer"
+        },
+        {
+          "name": "Result Calculation Thread",
+          "task": "compute"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "multimedia-processing",
+  "order": 4,
+  "mode": "combined",
+  "category": "Combined",
+  "title": "Multimedia Processing System",
+  "description": "A video pipeline made of three processes, each running several threads. The upload process receives and validates a video, the processing process extracts frames, audio and a thumbnail in parallel threads, and the storage process saves the file and updates its metadata.",
+  "learning_points": [
+    "Multiple processes, each with multiple threads",
+    "Threads always belong to exactly one process",
+    "Processes are isolated; threads inside a process are not"
+  ],
+  "processes": [
+    {
+      "key": "root",
+      "name": "Multimedia Controller",
+      "parent": null,
+      "role": "Parent process that starts the pipeline stages",
+      "threads": []
+    },
+    {
+      "key": "upload",
+      "name": "Video Upload Process",
+      "parent": "root",
+      "role": "Accepts and checks incoming videos",
+      "threads": [
+        {
+          "name": "Receive Video Thread",
+          "task": "io_wait"
+        },
+        {
+          "name": "Validate Video Thread",
+          "task": "hashing"
+        }
+      ]
+    },
+    {
+      "key": "processing",
+      "name": "Video Processing Process",
+      "parent": "root",
+      "role": "Frames, audio and thumbnail work in parallel",
+      "threads": [
+        {
+          "name": "Extract Frames Thread",
+          "task": "compute"
+        },
+        {
+          "name": "Process Audio Thread",
+          "task": "hashing"
+        },
+        {
+          "name": "Generate Thumbnail Thread",
+          "task": "compute"
+        }
+      ]
+    },
+    {
+      "key": "storage",
+      "name": "Video Storage Process",
+      "parent": "root",
+      "role": "Persists videos and their metadata",
+      "threads": [
+        {
+          "name": "Save Video Thread",
+          "task": "io_wait"
+        },
+        {
+          "name": "Update Metadata Thread",
+          "task": "queue"
+        }
+      ]
+    }
+  ]
+}

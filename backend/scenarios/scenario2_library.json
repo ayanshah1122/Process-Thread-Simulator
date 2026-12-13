@@ -1,0 +1,43 @@
+{
+  "id": "library-management",
+  "order": 2,
+  "mode": "process",
+  "category": "Process",
+  "title": "Library Management System",
+  "description": "A library system is split into separate processes so that a failure in one service does not take down the others. A controller process starts the book catalogue, the member registry and the issue/return desk as child processes.",
+  "learning_points": [
+    "Isolation: each service lives in its own process",
+    "Process tree: controller -> three children",
+    "Create additional children under any running process"
+  ],
+  "processes": [
+    {
+      "key": "root",
+      "name": "Library Controller",
+      "parent": null,
+      "role": "Parent process that starts the library services",
+      "threads": []
+    },
+    {
+      "key": "book",
+      "name": "Book Management Process",
+      "parent": "root",
+      "role": "Catalogue, shelves and stock",
+      "threads": []
+    },
+    {
+      "key": "member",
+      "name": "Member Management Process",
+      "parent": "root",
+      "role": "Member registration and membership status",
+      "threads": []
+    },
+    {
+      "key": "issue",
+      "name": "Issue and Return Management Process",
+      "parent": "root",
+      "role": "Borrowing, returns and fines",
+      "threads": []
+    }
+  ]
+}

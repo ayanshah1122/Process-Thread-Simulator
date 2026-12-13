@@ -1,0 +1,30 @@
+
+# Dependencies
+node_modules/
+electron/node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+backend/.venv/
+
+# Environment files
+.env
+.env.*
+
+# Build output
+electron/dist/
+dist/
+
+# Logs
+*.log
+
+# Editor files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
